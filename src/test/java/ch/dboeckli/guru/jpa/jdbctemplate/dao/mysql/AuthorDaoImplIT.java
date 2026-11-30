@@ -4,7 +4,6 @@ import ch.dboeckli.guru.jpa.jdbctemplate.dao.AuthorDao;
 import ch.dboeckli.guru.jpa.jdbctemplate.dao.AuthorDaoImpl;
 import ch.dboeckli.guru.jpa.jdbctemplate.domain.Author;
 import lombok.extern.slf4j.Slf4j;
-import org.assertj.core.api.AssertionsForClassTypes;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -40,8 +39,9 @@ class AuthorDaoImplIT {
 
 		authorDao.deleteAuthorById(saved.getId());
 
+		Long id = saved.getId();
 		TransientDataAccessResourceException ex = assertThrows(TransientDataAccessResourceException.class,
-				() -> authorDao.getById(saved.getId()));
+				() -> authorDao.getById(id));
 		log.info("### Exception message: " + ex.getMessage());
 		assertThat(ex.getMessage()).contains("Illegal operation on empty result set");
 	}
@@ -97,7 +97,7 @@ class AuthorDaoImplIT {
 		List<Author> authors = authorDao.findAllAuthors();
 		log.info("### Found Authors count: {}, with: {}", authors.size(), authors);
 
-		AssertionsForClassTypes.assertThat(authors.size()).isGreaterThan(0);
+		assertThat(authors).hasSizeGreaterThan(0);
 	}
 
 	@Test
@@ -113,7 +113,6 @@ class AuthorDaoImplIT {
 				PageRequest.of(0, 10, Sort.by(Sort.Order.desc("firstname"))));
 
 		assertAll(() -> assertThat(authors).isNotNull(), () -> assertThat(authors).hasSize(10), () -> {
-			assert authors != null;
 			assertThat(authors.getFirst().getFirstName()).isEqualTo("Yugal");
 		});
 	}
@@ -124,7 +123,6 @@ class AuthorDaoImplIT {
 				PageRequest.of(0, 10, Sort.by(Sort.Order.asc("firstname"))));
 
 		assertAll(() -> assertThat(authors).isNotNull(), () -> assertThat(authors).hasSize(10), () -> {
-			assert authors != null;
 			assertThat(authors.getFirst().getFirstName()).isEqualTo("Ahmed");
 		});
 	}

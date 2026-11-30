@@ -35,7 +35,8 @@ class BookDaoImplTest {
 
 		bookDao.deleteBookById(saved.getId());
 
-		assertThrows(EmptyResultDataAccessException.class, () -> bookDao.getById(saved.getId()));
+		Long id = saved.getId();
+		assertThrows(EmptyResultDataAccessException.class, () -> bookDao.getById(id));
 	}
 
 	@Test
@@ -85,7 +86,7 @@ class BookDaoImplTest {
 	@Test
 	void testFindAllBook() {
 		List<Book> books = bookDao.findAllBooks();
-		assertThat(books.size()).isGreaterThan(0);
+		assertThat(books).hasSizeGreaterThan(0);
 	}
 
 	@Test

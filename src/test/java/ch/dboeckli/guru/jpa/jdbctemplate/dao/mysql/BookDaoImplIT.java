@@ -3,7 +3,6 @@ package ch.dboeckli.guru.jpa.jdbctemplate.dao.mysql;
 import ch.dboeckli.guru.jpa.jdbctemplate.dao.BookDao;
 import ch.dboeckli.guru.jpa.jdbctemplate.dao.BookDaoImpl;
 import ch.dboeckli.guru.jpa.jdbctemplate.domain.Book;
-import org.assertj.core.api.AssertionsForClassTypes;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -38,7 +37,8 @@ class BookDaoImplIT {
 
 		bookDao.deleteBookById(saved.getId());
 
-		assertThrows(EmptyResultDataAccessException.class, () -> bookDao.getById(saved.getId()));
+		Long id = saved.getId();
+		assertThrows(EmptyResultDataAccessException.class, () -> bookDao.getById(id));
 	}
 
 	@Test
@@ -88,7 +88,7 @@ class BookDaoImplIT {
 	@Test
 	void testFindAllBook() {
 		List<Book> books = bookDao.findAllBooks();
-		AssertionsForClassTypes.assertThat(books.size()).isGreaterThan(0);
+		assertThat(books).hasSizeGreaterThan(0);
 	}
 
 	@Test

@@ -55,4 +55,42 @@ class AuthorTest {
 		assertNotEquals(author1, author2);
 	}
 
+	@Test
+	void testAuthorEqualityWithSameInstance() {
+		Author author = new Author();
+		Author alias = author;
+		author.setId(1L);
+
+		assertTrue(author.equals(alias));
+	}
+
+	@Test
+	void testAuthorEqualityWithNull() {
+		Author author = new Author();
+
+		assertFalse(author.equals(null));
+	}
+
+	@Test
+	void testAuthorEqualityWithDifferentType() {
+		Author author = new Author();
+
+		assertFalse(author.equals("not an author"));
+	}
+
+	@Test
+	void testAuthorEqualityWithOneNullId() {
+		Author author1 = new Author();
+		Author author2 = new Author();
+		author1.setId(1L);
+
+		assertNotEquals(author1, author2);
+		assertNotEquals(author2, author1);
+	}
+
+	@Test
+	void testAuthorHashCodeWithNullId() {
+		assertEquals(0, new Author().hashCode());
+	}
+
 }

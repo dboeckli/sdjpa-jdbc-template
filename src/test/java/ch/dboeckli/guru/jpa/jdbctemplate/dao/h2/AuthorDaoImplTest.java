@@ -4,7 +4,6 @@ import ch.dboeckli.guru.jpa.jdbctemplate.dao.AuthorDao;
 import ch.dboeckli.guru.jpa.jdbctemplate.dao.AuthorDaoImpl;
 import ch.dboeckli.guru.jpa.jdbctemplate.domain.Author;
 import lombok.extern.slf4j.Slf4j;
-import org.assertj.core.api.AssertionsForClassTypes;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -38,8 +37,9 @@ class AuthorDaoImplTest {
 
 		authorDao.deleteAuthorById(saved.getId());
 
+		Long id = saved.getId();
 		DataIntegrityViolationException ex = assertThrows(DataIntegrityViolationException.class,
-				() -> authorDao.getById(saved.getId()));
+				() -> authorDao.getById(id));
 		log.info("### Exception message: " + ex.getMessage());
 		assertThat(ex.getMessage()).contains("No data is available [2000-252]");
 	}
@@ -95,7 +95,7 @@ class AuthorDaoImplTest {
 		List<Author> authors = authorDao.findAllAuthors();
 
 		log.info("### Found Authors count: {}, with: {}", authors.size(), authors);
-		AssertionsForClassTypes.assertThat(authors.size()).isGreaterThan(0);
+		assertThat(authors).hasSizeGreaterThan(0);
 	}
 
 	@Test
@@ -111,7 +111,6 @@ class AuthorDaoImplTest {
 				PageRequest.of(0, 10, Sort.by(Sort.Order.desc("firstname"))));
 
 		assertAll(() -> assertThat(authors).isNotNull(), () -> assertThat(authors).hasSize(10), () -> {
-			assert authors != null;
 			assertThat(authors.getFirst().getFirstName()).isEqualTo("Yugal");
 		});
 	}
@@ -122,7 +121,6 @@ class AuthorDaoImplTest {
 				PageRequest.of(0, 10, Sort.by(Sort.Order.asc("firstname"))));
 
 		assertAll(() -> assertThat(authors).isNotNull(), () -> assertThat(authors).hasSize(10), () -> {
-			assert authors != null;
 			assertThat(authors.getFirst().getFirstName()).isEqualTo("Ahmed");
 		});
 	}

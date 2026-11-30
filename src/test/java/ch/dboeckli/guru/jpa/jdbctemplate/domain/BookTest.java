@@ -3,7 +3,9 @@ package ch.dboeckli.guru.jpa.jdbctemplate.domain;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BookTest {
 
@@ -43,6 +45,45 @@ class BookTest {
 		book2.setId(1L);
 
 		assertEquals(book1.hashCode(), book2.hashCode());
+	}
+
+	@Test
+	void testBookEqualityWithSameInstance() {
+		Book book = new Book("Book 1", "ISBN1", "Publisher 1");
+		Book alias = book;
+		book.setId(1L);
+
+		assertTrue(book.equals(alias));
+	}
+
+	@Test
+	void testBookEqualityWithNull() {
+		Book book = new Book("Book 1", "ISBN1", "Publisher 1");
+
+		assertFalse(book.equals(null));
+	}
+
+	@Test
+	void testBookEqualityWithDifferentType() {
+		Book book = new Book("Book 1", "ISBN1", "Publisher 1");
+
+		assertFalse(book.equals("not a book"));
+	}
+
+	@Test
+	void testBookEqualityWithNullIds() {
+		Book book1 = new Book("Book 1", "ISBN1", "Publisher 1");
+		Book book2 = new Book("Book 2", "ISBN2", "Publisher 2");
+
+		assertEquals(book1, book2);
+
+		book2.setId(2L);
+		assertNotEquals(book1, book2);
+	}
+
+	@Test
+	void testBookHashCodeWithNullId() {
+		assertEquals(0, new Book("Book 1", "ISBN1", "Publisher 1").hashCode());
 	}
 
 }
