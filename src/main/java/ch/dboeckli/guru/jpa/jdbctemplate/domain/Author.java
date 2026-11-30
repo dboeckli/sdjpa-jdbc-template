@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 @NoArgsConstructor
@@ -35,7 +36,7 @@ public class Author {
 
 		Author author = (Author) o;
 
-		return id != null ? id.equals(author.id) : author.id == null;
+		return Objects.equals(id, author.id);
 	}
 
 	@Override

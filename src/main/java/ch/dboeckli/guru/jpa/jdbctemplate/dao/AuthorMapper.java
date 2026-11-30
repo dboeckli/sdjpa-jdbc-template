@@ -27,7 +27,7 @@ public class AuthorMapper implements RowMapper<Author> {
 				}
 			}
 		}
-		catch (SQLException e) {
+		catch (SQLException _) {
 			// do nothing
 		}
 		return author;
