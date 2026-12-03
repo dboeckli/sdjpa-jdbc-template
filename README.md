@@ -1,5 +1,13 @@
 # Spring Data JPA - JDBC Template
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-jdbc-template/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-jdbc-template/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-jdbc-template&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-jdbc-template)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-jdbc-template&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-jdbc-template)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-jdbc-template&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-jdbc-template)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-jdbc-template&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-jdbc-template)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-jdbc-template&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-jdbc-template)
+
 Spring Boot 4 / Spring Data JPA demo project on Java 25, demonstrating raw JDBC access via `JdbcTemplate`
 and Spring Data JPA repositories against H2 (MySQL-compat mode) and MySQL, with schema management via
 Flyway.
@@ -198,7 +206,7 @@ repo, starts the agent, and connects the IntelliJ MCP server. The app runs on po
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -230,3 +238,7 @@ The sandbox mounts the repo via filesystem passthrough, which blocks symlinks â€
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
