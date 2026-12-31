@@ -9,15 +9,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RequestLoggingFilter extends CommonsRequestLoggingFilter {
 
-	private final List<String> excludePaths;
+    private final List<String> excludePaths;
 
-	@Override
-	protected boolean shouldNotFilter(HttpServletRequest request) {
-		if (excludePaths == null || excludePaths.isEmpty()) {
-			return false;
-		}
-		String requestUri = request.getRequestURI();
-		return excludePaths.stream().anyMatch(path -> requestUri.equals(path) || requestUri.startsWith(path + "/"));
-	}
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        if (excludePaths == null || excludePaths.isEmpty()) {
+            return false;
+        }
+        String requestUri = request.getRequestURI();
+        return excludePaths.stream().anyMatch(path -> requestUri.equals(path) || requestUri.startsWith(path + "/"));
+    }
 
 }

@@ -16,18 +16,18 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class BookRepositoryWithH2Test {
 
-	@Autowired
-	BookRepository bookRepository;
+    @Autowired
+    BookRepository bookRepository;
 
-	@Test
-	void testJpaTestSplice() {
-		long countBefore = bookRepository.count();
+    @Test
+    void testJpaTestSplice() {
+        long countBefore = bookRepository.count();
 
-		bookRepository.save(new Book("My Book", "1235555", "Self"));
+        bookRepository.save(new Book("My Book", "1235555", "Self"));
 
-		long countAfter = bookRepository.count();
+        long countAfter = bookRepository.count();
 
-		assertAll(() -> assertThat(countBefore).isEqualTo(25), () -> assertThat(countAfter).isEqualTo(26));
-	}
+        assertAll(() -> assertThat(countBefore).isEqualTo(25), () -> assertThat(countAfter).isEqualTo(26));
+    }
 
 }
